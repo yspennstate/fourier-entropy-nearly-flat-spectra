@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{array,booktabs,longtable,needspace}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={Fourier entropy and influence when the spectrum is not far from flat},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]\raggedbottom
+\title{\bfseries Fourier entropy and influence when the spectrum\\ is not far from flat}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Boolean function $f:\F^n\to\{-1,1\}$ let $H$ be the Shannon entropy in bits of the law which gives $s$ the
+probability $\hat f(s)^2$, let $I$ be the total influence and let $N$ be the number of nonzero Fourier coefficients.
+Then $H\le\log_2N$, with equality exactly when $f$ is plateaued. We prove that if $H\ge(2/3+\eta)\log_2N$ with
+$0<\eta\le1/3$, then $H\le 8\eta^{-2}\ln(4/\eta)\,I$. So the Fourier entropy--influence conjecture holds, with a
+constant depending only on $\eta$, for all functions whose entropy is at least $(2/3+\eta)\log_2N$. With
+$\Gamma=\log_2N-H$ we also prove $H\le 2\bigl(\sqrt{c_0\Gamma}+\sqrt{2I+c_0\Gamma}\bigr)^2$ for every $f$, where
+$c_0=(1+e)\ln2$; hence $H\le(4+o(1))I$ when $\Gamma=o(I)$, which extends Potapov's bound $H\le4I$ for plateaued
+functions. Both statements follow from one inequality for integer-valued functions on the cube, between the average
+exponent of $2$ in the denominators of their Fourier coefficients, the average size of the frequencies and the
+entropy defect. The conjecture itself remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Throughout, $\log$ is to base $2$ and $\ln$ is natural. For $g:\F^n\to\mathbb R$ and $s\in\F^n$ write
+$\hat g(s)=\E_x\,g(x)(-1)^{s\cdot x}$, where $x$ is uniform, and identify $s$ with its set of nonzero coordinates, so
+that $|s|$ is the number of ones. For a sign $f:\F^n\to\{-1,1\}$ put $p_s=\hat f(s)^2$, and
+\[
+ H=H(f)=\sum_s p_s\log\frac1{p_s},\qquad I=I(f)=\sum_s p_s|s|,\qquad N=|\supp\hat f|.
+\]
+Friedgut and Kalai~\cite{FK} conjectured that $H(f)\le C\,I(f)$ with an absolute constant $C$. It is known for several
+classes, among them symmetric functions and read-once decision trees~\cite{OWZ}, compositions on disjoint
+variables~\cite{OT}, read-$k$ decision trees with a constant depending on $k$~\cite{WWW}, and linear threshold
+functions~\cite{YS}. For all signs there are weaker inequalities, for instance
+$H=O\bigl(I+\sum_kI_k\log(1/I_k)\bigr)$ in terms of the single influences~\cite{Han}, and a min-entropy bound with a
+logarithmic loss~\cite{Kelman}. Bounds for entropy and min-entropy in terms of other complexity measures are given
+in~\cite{ACKSW}.
+
+A sign is plateaued if all its nonzero coefficients have the same absolute value, which is the case $H=\log N$.
+Potapov~\cite{Pot} proved $H\le4I$ for plateaued functions, and records that constructions of Li and
+Tang~\cite{LiTang} give plateaued functions with $H/I$ arbitrarily close to $4$. We prove that the conjectured
+inequality still holds, with an explicit constant, when the spectrum is not flat but not far from flat, as measured by
+the defect $\Gamma=\log N-H\ge0$.
+
+\begin{theorem}\label{th:main}
+Let $f:\F^n\to\{-1,1\}$ and $c_0=(1+e)\ln 2$.
+\begin{enumerate}
+\item[(a)] If $0<\eta\le1/3$ and $H\ge(2/3+\eta)\log N$, then $H\le 8\eta^{-2}\ln(4/\eta)\,I$.
+\item[(b)] With $\Gamma=\log N-H$,
+\[
+ H\le 2\Bigl(\sqrt{c_0\Gamma}+\sqrt{2I+c_0\Gamma}\Bigr)^2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+Part (b) gives $H\le 4I+8c_0\Gamma+4\sqrt{2c_0\Gamma I}$, so that $H\le(4+o(1))I$ along any sequence with
+$\Gamma=o(I)$, and $H\le K'I$ when $\Gamma\le KI$. Part (a) asks much less of the defect, which may be as large as a
+fixed fraction of $H$ itself. Read in the other direction, it says that a sequence of signs with $I=o(H)$, and so in
+particular any sequence of counterexamples to the conjecture, must satisfy
+\[
+ \limsup \frac{H}{\log N}\le\frac23 .
+\]
+
+Both parts come from Theorem~\ref{th:stab}, an inequality for an integer-valued $g$ on the cube. If
+$\hat g(s)=b\,2^{-d(s)}$ with $b$ odd, and $\nu$ is a law on $\supp\hat g$ with $D=\E_\nu d(s)$ and
+$J=\E_\nu|s|$, then
+\[
+ (D-2J)^2\le 4c_0D\,\bigl(\log|\supp\hat g|-H(\nu)\bigr)\qquad\text{whenever }D>2J .
+\]
+For a flat law this says $D\le2J$: on average over the support, the denominator exponent is at most twice the size
+of the frequency. For a sign, $\hat f(s)^2=p_s$ forces $d(s)\ge\frac12\log(1/p_s)$, so that $D\ge H/2$ for $\nu=p$,
+and $D\le 2J=2I$ becomes $H\le4I$. This gives another proof of Potapov's bound.
+
+The idea is as follows. The frequencies with exponent larger than $k$ cannot sit mostly at low weight: cut down by $m$
+linear equations, those of weight at most $t$ are no more numerous than those of weight larger than $k-m-t$
+(Lemma~\ref{lem:reflect}, a statement about integrality). Now choose the equations at random, with very sparse rows.
+A frequency of low weight satisfies them with a much larger probability than a frequency of high weight. Taking many
+independent copies of $g$ turns the averages $D$, $J$ and the entropy of $\nu$ into typical values, and comparing
+the two sides of the lemma then bounds how far $D$ can exceed $2J$ in terms of the number of frequencies which
+$\nu$ does not see.
+
+Section~\ref{sec:proof} proves Theorem~\ref{th:stab} and Section~\ref{sec:main} deduces Theorem~\ref{th:main}.
+Section~\ref{sec:mix} extends the estimate to squared spectra written as mixtures and to reference laws which
+increase with the frequency. Section~\ref{sec:example} gives signs for which the mixture estimate is sharp to leading
+order while no partition of the frequencies into affine sets could have produced it.
+The last section lists open problems.
+
+\section{The counting inequality}\label{sec:proof}
+For a nonzero $g:\F^n\to\mathbb Z$ put $A=\supp\hat g$, and for $s\in A$ define the integer $d(s)$ by
+$\hat g(s)=b_s2^{-d(s)}$ with $b_s$ odd. It may be negative.
+
+\begin{theorem}\label{th:stab}
+Let $\nu$ be a probability law on $A$ and set
+\[
+ D=\E_\nu d(s),\qquad J=\E_\nu|s|,\qquad \Gamma=\log|A|-H(\nu).
+\]
+If $D>2J$, then for all $0<r<D-2J$ and $a>0$,
+\begin{equation}\label{eq:param}
+ \Gamma\ge r\log\frac{1+e^{-aJ}}{1+e^{-a(D-r-J)}} .
+\end{equation}
+In particular $(D-2J)^2\le 4c_0D\,\Gamma$. The same two inequalities hold for the averages $D,J,\Gamma$, under any
+probability vector $(\theta_j)$, of the corresponding quantities of finitely many pairs $(g_j,\nu_j)$, in possibly
+different dimensions.
+\end{theorem}
+
+\begin{lemma}\label{lem:reflect}
+Let $L:\F^n\to\F^m$ be linear, $y\in\F^m$, $k\ge m$ an integer and
+$B=\{s\in A:Ls=y,\ d(s)>k\}$. For every integer $0\le t\le(k-m)/2$,
+\[
+ |\{s\in B:|s|\le t\}|\le|\{s\in B:|s|>k-m-t\}| .
+\]
+\end{lemma}
+\begin{proof}
+Let $|T|\le k-m$. We claim that $2^k\sum_{s\in B,\,s\supseteq T}\hat g(s)$ is an integer. The indicator of $Ls=y$ is
+a signed sum of $2^m$ characters of $s$ divided by $2^m$, and the indicator of $s\supseteq T$ is
+$\prod_{i\in T}(1-(-1)^{s_i})/2$. By Fourier inversion every sum $\sum_s\hat g(s)(-1)^{s\cdot x}$ equals $g(x)$, so
+the sum of $\hat g(s)$ over all $s$ with $Ls=y$ and $s\supseteq T$ lies in $2^{-(m+|T|)}\mathbb Z$. Each term with
+$d(s)\le k$ lies in $2^{-k}\mathbb Z$, which proves the claim.
+
+Order $B$ by increasing weight. The matrix $Z_{us}=\mathbf 1_{u\subseteq s}$, $u,s\in B$, is triangular with unit
+diagonal, so its inverse has integer entries. Put $M=Z\,\mathrm{diag}(2^k\hat g(s))\,Z^{\top}$. Its entry at $(u,v)$
+is $2^k$ times the sum of $\hat g(s)$ over $s\in B$ containing $u\cup v$, hence an integer when $|u|+|v|\le k-m$.
+Call $u$ heavy if $|u|>k-m-t$ and $v$ light if $|v|\le t$. Suppose there were more light than heavy elements of $B$.
+Then the submatrix of $M$ with heavy rows and light columns has a nonzero rational null vector. Scale it to a
+primitive integer vector and extend it by zero to a vector $x$ on $B$. Now $Mx$ is integral: in the heavy rows it
+vanishes, and in the other rows $|u|+|v|\le k-m$ for every light $v$. Hence
+$Z^{-1}Mx=\mathrm{diag}(2^k\hat g(s))\,Z^{\top}x$ is integral. Every $2^k\hat g(s)$, $s\in B$, has a denominator
+which is a nontrivial power of $2$, so every entry of $Z^{\top}x$ is even. Since $Z$ is invertible over $\mathbb Z$,
+$x$ is even, against the choice of a primitive vector.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:stab}]
+We prove the version for several pairs. Take $b$ independent blocks, $b_j$ of them of type $j$, with
+$\sum_jb_j=b$ and $b_j/b\to\theta_j$. Let $G$ be the product of the integer functions on disjoint inputs and $\mu$
+the product of the laws on the frequency blocks. The frequencies, the weights $|s|$ and the exponents $d(s)$ add over
+blocks. Put
+\[
+ h=\sum_j\theta_jH(\nu_j),\qquad M=\sum_j\theta_j\log|\supp\hat g_j| ,
+\]
+so that $\Gamma=M-h$. Let $0<r<D-2J$. Take $\eta>0$ small and $k=\lfloor b(D-\eta)\rfloor$, $m=\lfloor br\rfloor$,
+$t=\lfloor b(J+\eta)\rfloor$; then $2t\le k-m$ for large $b$. Under $\mu$ the normalized weight, exponent and
+$-\log\mu(s)$ converge in probability to $J$, $D$ and $h$, by independence and bounded variances. Hence the tuples
+with $|s|\le t$, $d(s)>k$ and $\mu(s)\le 2^{-b(h-\eta)}$ have $\mu$-probability tending to one, and there are at
+least $(1-o(1))2^{b(h-\eta)}$ of them. The whole support of $\hat G$ has $2^{bM+o(b)}$ points.
+
+Let $L$ be an $m$-row binary matrix whose entries are independently $1$ with probability $(1-e^{-a/b})/2$. For one
+row and a frequency of weight $u$ the parity of their product has expectation $e^{-au/b}$, so the probability that
+$Ls=0$ is
+\[
+ q_b(u)=\Bigl(\frac{1+e^{-au/b}}{2}\Bigr)^m,
+\]
+which decreases in $u$. Apply Lemma~\ref{lem:reflect} to $G$ with $y=0$ and take expectations over $L$. The left side
+is at least the number of tuples listed above times $q_b(t)$. The right side is at most the size of the whole support
+times $q_b(k-m-t)$. Therefore
+\[
+ (1-o(1))\,2^{b(h-\eta)}q_b(t)\le 2^{bM+o(b)}q_b(k-m-t).
+\]
+Take logarithms, divide by $b$, let $b\to\infty$ and then $\eta\to0$. This is \eqref{eq:param}.
+
+For the last inequality take $a=1/D$ and $r=(D-2J)/2$. Then $D-r-J=D/2$, so the two exponents in \eqref{eq:param}
+belong to the points $J$ and $D/2$, which are $r$ apart. On $0\le u\le D$ the derivative of $-\log(1+e^{-u/D})$ is at
+least $1/(c_0D)$. Hence $\Gamma\ge r^2/(c_0D)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{th:main}}\label{sec:main}
+Apply Theorem~\ref{th:stab} with $g=f$ and $\nu=p$. Then $J=I$ and $\Gamma=\log N-H$. Since $|b_s|\ge1$ we have
+$d(s)\ge\log(1/|\hat f(s)|)$, and therefore
+\begin{equation}\label{eq:DH}
+ D\ge H/2 .
+\end{equation}
+
+\emph{Part (b).} If $D\le2I$ then $H\le4I$. Otherwise $D-2I\le 2\sqrt{c_0D\Gamma}$. Solving this quadratic
+inequality for $\sqrt D$ gives $\sqrt D\le\sqrt{c_0\Gamma}+\sqrt{2I+c_0\Gamma}$, and $H\le 2D$.
+
+\emph{Part (a).} We may assume $H>0$. Put
+\[
+ x_0=\frac{\eta^2}{4\ln(4/\eta)},\qquad \lambda=\frac2\eta\ln\frac4\eta,\qquad x=\frac ID .
+\]
+It suffices to show $x\ge x_0$, since then $H\le2D\le 2I/x_0$. The hypothesis gives $\log N\le 3H/(2+3\eta)$, so
+\[
+ \Gamma\le \frac{1-3\eta}{2+3\eta}\,H\le(1-3\eta)\,D
+\]
+by \eqref{eq:DH}. Suppose $x<x_0$. As $x_0<\eta/2$, the choice $r=(1-\eta)D$ satisfies $0<r<D-2I$. Take also
+$a=\lambda/D$. Then $aI=\lambda x<\lambda x_0=\eta/2$ and $a(D-r-I)=\lambda(\eta-x)>2\ln(4/\eta)-\eta/2$. Hence
+$e^{-aI}\ge 1-\eta/2$, and
+\[
+ e^{-a(D-r-I)}\le\frac{\eta^2}{16}e^{\eta/2}\le\frac{\eta}{10},\qquad
+ \frac{1+e^{-aI}}{1+e^{-a(D-r-I)}}\ge\frac{2-\eta/2}{1+\eta/10}\ge 2\Bigl(1-\frac{7\eta}{20}\Bigr).
+\]
+Since $-\log(1-7\eta/20)\le 0.58\,\eta$ for $\eta\le1/3$, \eqref{eq:param} gives
+\[
+ \Gamma\ge(1-\eta)(1-0.58\,\eta)\,D\ge(1-1.58\,\eta)\,D>(1-3\eta)\,D ,
+\]
+a contradiction. \qed
+
+\section{Mixtures and increasing reference laws}\label{sec:mix}
+Theorem~\ref{th:stab} can be applied to pieces of the spectrum, which may overlap. Suppose that
+\[
+ p_s=\sum_j\theta_j\nu_j(s),\qquad\nu_j(s)=\hat g_j(s)^2/Q_j,\qquad Q_j=\E g_j^2,
+\]
+for a probability vector $(\theta_j)$ and nonzero integer-valued $g_j$. Draw $Z=j$ with probability $\theta_j$ and then
+$S$ from $\nu_Z$, and put
+\[
+ B=\E\log\frac{|\hat g_Z(S)|}{|\hat f(S)|},\qquad
+ \Gamma=\sum_j\theta_j\bigl(\log|\supp\hat g_j|-H(\nu_j)\bigr).
+\]
+
+\begin{corollary}\label{cor:mix}
+For every such representation,
+$H\le 2B+2\bigl(\sqrt{c_0\Gamma}+\sqrt{2I+c_0\Gamma}\bigr)^2$.
+\end{corollary}
+\begin{proof}
+Let $D$ be the average over $(Z,S)$ of the exponent of $\hat g_Z(S)$. As in \eqref{eq:DH},
+$D\ge\E\log(1/|\hat g_Z(S)|)=H/2-B$, and the average of $|S|$ is $I$. If $D>2I$, the last assertion of
+Theorem~\ref{th:stab} gives $(D-2I)^2\le4c_0D\Gamma$; solve for $\sqrt D$ and use $H\le 2B+2D$.
+\end{proof}
+
+Thus $B\le KI$ and $\Gamma\le KI$, with a fixed $K$, suffice for $H\le C(K)\,I$. The representation $g_1=f$ has $B=0$
+and $\Gamma=\log N-H$, and the splitting into single characters has $\Gamma=0$ and $2B=H$.
+
+The second extension replaces the flat law by a law which is larger on larger sets. Call $A'\subseteq A$ upper if
+$s\in A'$, $u\in A$ and $s\subseteq u$ imply $u\in A'$, and call a law $q$ on $A'$ increasing if $q(s)\le q(u)$
+whenever $s,u\in A'$ and $s\subseteq u$.
+
+\begin{proposition}\label{prop:KL}
+In Theorem~\ref{th:stab} let $\nu$ be supported on an upper set $A'$, let $q$ be an increasing law on $A'$ which is
+positive on the support of $\nu$, and put $\Gamma=D_{\mathrm{KL}}(\nu\Vert q)$. Then \eqref{eq:param} and
+$(D-2J)^2\le4c_0D\Gamma$ hold when $D>2J$, and likewise for averages over finitely many such triples.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:reflect} holds with $B$ defined inside $A'$: the sums used there run over frequencies containing
+$T=u\cup v$ with $u,v\in B$, and every frequency of $A$ containing such a set already lies in $A'$. For $\tau>0$
+the level set $\{s\in A':q(s)\ge\tau\}$ is again upper, so the lemma applies to it; integrating over $\tau$
+gives the inequality of the lemma with cardinalities replaced by $q$-masses.
+
+Now repeat the proof of Theorem~\ref{th:stab} on the product, where the product of the upper sets is upper and the
+product $\rho_b$ of the reference laws is increasing. Under the product of the $\nu_j$ the normalized logarithm of
+the likelihood ratio against $\rho_b$ converges in probability to $\Gamma$. So the tuples with weight at most
+$t$, exponent larger than $k$ and likelihood ratio at most $2^{b(\Gamma+\eta)}$ have $\rho_b$-mass at least
+$(1-o(1))2^{-b(\Gamma+\eta)}$, while the other side has mass at most one. The result is
+$(1-o(1))2^{-b(\Gamma+\eta)}q_b(t)\le q_b(k-m-t)$, which gives \eqref{eq:param}.
+\end{proof}
+
+\begin{corollary}\label{cor:tilt}
+For every sign $f$ and every $\lambda\ge1$, part (b) of Theorem~\ref{th:main} holds with $\Gamma$ replaced by
+\[
+ \Gamma_\lambda=\log\sum_{s\in\supp\hat f}\lambda^{|s|}\;-\;I\log\lambda\;-\;H .
+\]
+Also $H\le 4I$ if $p_s\le p_u$ whenever $s\subseteq u$ are both in the support.
+\end{corollary}
+\begin{proof}
+The law proportional to $\lambda^{|s|}$ on the support is increasing, and $\Gamma_\lambda$ is the relative entropy of
+$p$ with respect to it. For the second statement take $q=p$, so that $\Gamma=0$. Conclude as in
+Section~\ref{sec:main}.
+\end{proof}
+
+\section{Constant four, and a limit of affine pieces}\label{sec:example}
+We give signs with $\Gamma=0$ and $B\to0$ in Corollary~\ref{cor:mix}, with $H/I\to4$ and $H/\log N\to0$, so that
+Theorem~\ref{th:main} by itself says nothing about them.
+
+Take $d\ge2$, $k=d^2$, $n=2^k$, $\delta=2^{-k}$, and disjoint blocks of input bits. Let $G=(-1)^{w_z}$, where
+$z\in\F^d$ is an address and $w_z$ is one of $2^d$ data bits. Its frequencies consist of one data position together
+with any set of address positions, $2^{2d}$ frequencies with $|\hat G|=2^{-d}$. Let $h(v)=(-1)^{v_1v_2+v_3v_4+\dots+v_{n-1}v_n}$
+on $n$ further bits, which has $2^n$ frequencies of absolute value $2^{-n/2}$. Let $y$ be one more bit, let
+$\mathsf A$ be the indicator that $k$ gate bits all vanish, and put
+\[
+ f=(1-\mathsf A)\,G+\mathsf A\,(-1)^{y}h .
+\]
+The two terms have disjoint frequencies. The squared coefficients are $(1-\delta)^22^{-2d}$ at the $2^{2d}$ frequencies
+of $G$, which we call main frequencies; $\delta^22^{-2d}$ at each of their extensions by a nonempty set of gate
+positions; and $\delta^22^{-n}$ at the $2^{n+k}$ frequencies of the second term. Since $\delta n=1$,
+\begin{gather*}
+ H=(1-\delta)^2\bigl(2d-2\log(1-\delta)\bigr)+\delta(1-\delta)(2d+2k)+1+2k\delta=2d+1+o(1),\\
+ I=(1-\delta)(1+d/2)+\delta(1+n/2)+k\delta=d/2+3/2+o(1),
+\end{gather*}
+as $d\to\infty$. So $H/I\to4$, while $\log N\ge n$.
+
+Because $\mathsf A$ is an indicator,
+\[
+ p_s=(1-2\delta)\,\hat G(s)^2+\widehat{\mathsf AG}(s)^2+\bigl(\widehat{\mathsf A(-1)^yh}(s)\bigr)^2 .
+\]
+This is a representation as in Section~\ref{sec:mix} with $g=G,\ \mathsf AG,\ \mathsf A(-1)^yh$ and weights
+$1-2\delta,\delta,\delta$. All three laws are flat, so $\Gamma=0$. Only the main frequencies contribute to $B$, and
+$B=-(1-\delta)^2\log(1-\delta)+\delta^2\log\delta=O(\delta)$.
+
+Now partition $\supp\hat f$ into affine sets $C$, let $P_Cf=\sum_{s\in C}\hat f(s)(-1)^{s\cdot x}$ and take
+$g_C=2^{w_C}P_Cf$ with an integer $w_C\ge0$ large enough to make $g_C$ integer-valued, with weights
+$p(C)=\sum_{s\in C}p_s$. Then $B=\sum_Cp(C)w_C$. Let $s\in C$ be a main frequency with data position $i$ and address
+set $T$. The sets of gate positions $U$ with $s\cup U\in C$ form a linear space, of size $2^{k-c}$ for some
+$0\le c\le k$; hence $|C|\ge 2^{k-c}$. Apply to $g_C$ the projections onto the frequencies which contain $i$, and
+which meet the address positions exactly in $T$. These are $d+1$ half-sums or half-differences of translates, so the
+value of the result at $x=0$ lies in $2^{-(d+1)}\mathbb Z$. Only the frequencies $s\cup U$ survive, and as
+$\hat f(s)=(1-\delta)\hat G(s)$ and $\hat f(s\cup U)=-\delta\hat G(s)$ for $U\ne\emptyset$, that value is
+\[
+ 2^{w_C}\hat G(s)\bigl(1-\delta\,2^{k-c}\bigr)=\pm2^{w_C-d}\bigl(1-2^{-c}\bigr).
+\]
+For $c\ge1$ the number $2^c-1$ is odd, so $w_C\ge c-1$, which also holds for $c=0$. Therefore
+$w_C+\log|C|\ge k-1$ for every cell $C$ containing a main frequency. These cells have total mass at least
+$(1-\delta)^2$, and the average over cells of the entropy of $p$ conditioned on the cell is at most $H$. Hence
+\[
+ B+\Gamma\ge(1-\delta)^2(k-1)-H ,
+\]
+which is of order $d^2$, much larger than $I$. So for these signs no partition into affine sets, rescaled by powers
+of two, has both $B=O(I)$ and $\Gamma=O(I)$, although the overlapping representation above has $\Gamma=0$ and
+$B\to0$.
+
+\section*{Open problems}
+\addcontentsline{toc}{section}{Open problems}
+\begin{enumerate}
+\item Can the fraction $2/3$ in Theorem~\ref{th:main}(a) be lowered? In the proof the frequencies of large weight in a
+random fiber are bounded by the whole support; an improvement has to show that there are fewer of them. Are there
+signs with $I=o(H)$ and $H/\log N$ bounded away from zero at all?
+\item Is $H\le 4I+C\,\Gamma$ true? The choice of parameters in \eqref{eq:param} multiplies two quantities which are
+both proportional to the gap $D-2J$, which is where the square root $\sqrt{\Gamma I}$ comes from.
+\item Does every sign have a representation as in Section~\ref{sec:mix} with $B\le KI$ and $\Gamma\le KI$ for an
+absolute $K$? This would prove the conjecture. The method stops at the choice of the integer functions $g_j$: nothing
+in Corollary~\ref{cor:mix} produces them, and by Section~\ref{sec:example} affine pieces of the spectrum of $f$
+rescaled by powers of two are not enough.
+\item Is there a version of Theorem~\ref{th:main}(a) for biased product measures? The proof of
+Lemma~\ref{lem:reflect} uses that $2^k\hat g(s)$ has a power of two as its denominator and that an integer vector
+which is not even stays nonzero modulo $2$. Under a biased measure the coefficients are not dyadic rationals and this
+parity step has no evident analogue.
+\item Can $H$ be replaced in Theorem~\ref{th:main}(a) by the entropy of $p$ conditioned on $s\ne\emptyset$, and $I$ by
+a bound proportional to the variance when $f$ is very biased? The present hypothesis counts the empty set, whose
+probability may dominate, and \eqref{eq:DH} is used for the whole law $p$, not for $p$ conditioned on $s\ne\emptyset$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, which is developed
+with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}. The paper builds
+on the conjecture of Friedgut and Kalai and on Potapov's theorem for plateaued functions.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data availability}
+A program which tests Lemma~\ref{lem:reflect}, the last inequality of Theorem~\ref{th:stab}, the estimates of
+Section~\ref{sec:main} and the formulas of Section~\ref{sec:example} on small cases is in the repository below. It is
+not used in any proof. No data are used.
+
+\smallskip\noindent\url{https://github.com/yspennstate/fourier-entropy-nearly-flat-spectra}
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems that prove mathematical results. OpenAI Codex agents
+formulated and proved, in private drafts of 13 and 26 December 2026, the reflection lemma and the statement that
+$I=o(H)$ forces $H\le(2/3+o(1))\log N$ (13 December), and Theorem~\ref{th:stab}, Corollary~\ref{cor:mix},
+Proposition~\ref{prop:KL} and the example of Section~\ref{sec:example} (26 December). A session of Claude Sonnet 5.6
+(Anthropic), working in Claude Code, checked these proofs, derived the explicit constant of
+Theorem~\ref{th:main}(a) and Corollary~\ref{cor:tilt}, wrote the finite checks, searched the literature and wrote this
+version. No mathematician has checked the proofs, and no proof assistant was used. The agents worked with the shared
+memory Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}. The author set the
+research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ACKSW} S. Arunachalam, S. Chakraborty, M. Kouck\'y, N. Saurabh and R. de Wolf.
+\emph{Improved bounds on Fourier entropy and min-entropy}.
+\href{https://arxiv.org/abs/1809.09819}{arXiv:1809.09819}, 2018.
+\bibitem{FK} E. Friedgut and G. Kalai.
+Every monotone graph property has a sharp threshold.
+\emph{Proc. Amer. Math. Soc.} \textbf{124} (1996), 2993--3002.
+\bibitem{Han} X. Han.
+\emph{A new bound for the Fourier-entropy-influence conjecture}.
+\href{https://arxiv.org/abs/2312.08271}{arXiv:2312.08271}, 2023.
+\bibitem{Kelman} E. Kelman, G. Kindler, N. Lifshitz, D. Minzer and M. Safra.
+\emph{Towards a proof of the Fourier--entropy conjecture}.
+\href{https://arxiv.org/abs/1911.10579}{arXiv:1911.10579}, 2019.
+\bibitem{LiTang} Z. Li and D. Tang.
+A note on the FMEI of the Boolean functions in the generalized Maiorana--McFarland construction.
+\emph{Discrete Appl. Math.} \textbf{387} (2026), 106--115.
+\href{https://doi.org/10.1016/j.dam.2026.02.052}{doi:10.1016/j.dam.2026.02.052}.
+\bibitem{OT} R. O'Donnell and L.-Y. Tan.
+\emph{A composition theorem for the Fourier entropy--influence conjecture}.
+\href{https://arxiv.org/abs/1304.1347}{arXiv:1304.1347}, 2013.
+\bibitem{OWZ} R. O'Donnell, J. Wright and Y. Zhou.
+The Fourier entropy--influence conjecture for certain classes of Boolean functions.
+In \emph{Automata, Languages and Programming (ICALP)}, 2011.
+\bibitem{Pot} V. N. Potapov.
+\emph{On the Fourier entropy--influence conjecture for Boolean plateaued functions}.
+\href{https://arxiv.org/abs/2609.21563}{arXiv:2609.21563}, 2026.
+\bibitem{YS} Y. Shmalo.
+\emph{Fourier entropy of threshold functions and their compositions}.
+\href{https://arxiv.org/abs/2610.16069}{arXiv:2610.16069}, 2026.
+\bibitem{WWW} A. Wan, J. Wright and C. Wu.
+\emph{Decision trees, protocols, and the Fourier entropy--influence conjecture}.
+\href{https://arxiv.org/abs/1312.3003}{arXiv:1312.3003}, 2013.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain: the method, with a worked
+example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+\endhead
+$f$ & a sign $\F^n\to\{-1,1\}$ & \ref{sec:intro}\\
+$\hat g(s)$, $|s|$ & Fourier coefficient of $g$ at $s$, and the number of ones of $s$ & \ref{sec:intro}\\
+$p_s$ & $\hat f(s)^2$ & \ref{sec:intro}\\
+$H=H(f)$, $H(\nu)$ & entropy in bits of $p$, or of a law $\nu$ & \ref{sec:intro}\\
+$I=I(f)$ & total influence $\sum_sp_s|s|$ & \ref{sec:intro}\\
+$N$ & number of nonzero coefficients of $f$ & \ref{sec:intro}\\
+$\Gamma$ & defect: $\log N-H$, and its versions in Sections~\ref{sec:proof} and~\ref{sec:mix} & \ref{sec:intro}\\
+$c_0$ & $(1+e)\ln2$ & \ref{sec:intro}\\
+$A$, $d(s)$ & $\supp\hat g$, and the exponent of $2$ in the denominator of $\hat g(s)$ & \ref{sec:proof}\\
+$D$, $J$ & averages of $d(s)$ and of $|s|$ & \ref{sec:proof}\\
+$\theta_j$, $\nu_j$, $Q_j$ & weights, laws and squared norms of the pieces & \ref{sec:proof}, \ref{sec:mix}\\
+$q_b(u)$ & probability that a random fiber keeps a frequency of weight $u$ & \ref{sec:proof}\\
+$B$ & average loss $\E\log(|\hat g_Z(S)|/|\hat f(S)|)$ & \ref{sec:mix}\\
+$d$, $k$, $n$, $\delta$ & parameters of the example: $k=d^2$, $n=2^k$, $\delta=2^{-k}$ & \ref{sec:example}\\
+\bottomrule
+\end{longtable}}
+\end{document}

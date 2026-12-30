@@ -1,0 +1,8 @@
+parameters of section 3, smallest margin divided by eta: 1.639
+reflection lemma, inequalities tested: 59227
+stability, largest ratio of left side to right side: 0.1158
+example d=1 (entropy, influence) from the truth table, equal to the formulas: 4.716917 2.375000
+example d=3: H - (2d+1) = 0.064144, H/I = 2.3433
+example d=5: H - (2d+1) = 0.000003, H/I = 2.7500
+example d=7: H - (2d+1) = 0.000000, H/I = 3.0000
+example d=20: H - (2d+1) = 0.000000, H/I = 3.5652
